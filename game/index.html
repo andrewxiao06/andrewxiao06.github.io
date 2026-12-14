@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Legend of ANDREW</title>
+  <link rel="icon" href="data:," />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="game.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="hud" hidden>
+    <div id="hearts" aria-label="Your health"></div>
+    <div id="quest"></div>
+    <div id="bossbar" hidden><span>ANDREW</span><div><i></i></div></div>
+    <div id="prompt" hidden></div>
+    <div id="toast" hidden></div>
+  </div>
+
+  <div id="topbar">
+    <button id="open-settings" type="button">Settings</button>
+    <button id="mute" type="button">Sound: on</button>
+    <a href="../index.html">Exit to portfolio</a>
+  </div>
+
+  <div id="dialogue" hidden>
+    <span id="speaker"></span>
+    <p id="line"></p>
+    <small id="continue-hint"></small>
+  </div>
+
+  <div id="touch" hidden>
+    <div id="stick"><i></i></div>
+    <div id="buttons">
+      <button data-act="attack">Sword</button>
+      <button data-act="shield">Shield</button>
+      <button data-act="roll">Roll</button>
+      <button data-act="jump">Jump</button>
+      <button data-act="lock">Lock</button>
+      <button data-act="talk">Talk</button>
+    </div>
+  </div>
+
+  <div id="screen">
+    <div class="card">
+      <h1>Legend of<br /><b>ANDREW</b></h1>
+      <p id="screen-text">Meet the eight villagers, open the gate, then face Andrew himself.</p>
+      <ul id="controls"></ul>
+      <button id="start" type="button">Loading...</button>
+      <button id="reset" type="button" hidden>Start over</button>
+    </div>
+  </div>
+
+  <div id="veil" aria-hidden="true"></div>
+
+  <div id="settings" hidden role="dialog" aria-label="Settings">
+    <div class="card">
+      <h2>Controls</h2>
+      <p>Click a key, then press its new one. A key already in use swaps places.</p>
+      <ul id="bind-list"></ul>
+      <p><small>Mouse: left click slashes, right click shields, drag turns the camera. Esc opens and closes this.</small></p>
+      <button id="reset-binds" type="button">Reset keys</button>
+      <button id="close-settings" type="button">Done</button>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
